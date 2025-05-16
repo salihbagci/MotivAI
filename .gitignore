@@ -1,0 +1,12 @@
+# Sanal ortam
+motivenv/
+__pycache__/
+
+# Model klasörü
+motivai-model/
+
+# Streamlit cache
+.streamlit/
+
+# VSCode
+.vscode/
