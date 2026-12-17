@@ -4,11 +4,12 @@ from datasets import Dataset
 import torch
 import os
 import json
+from pathlib import Path
 
 # --- Ayarlar ---
 base_model_id = "microsoft/phi-2"
 adapter_model_path = "motivai-model"
-dataset_path = "data/cleaned_unique_responses.jsonl"
+dataset_path = Path(__file__).resolve().parent / "cleaned_unique_responses.jsonl"
 
 
 # --- Ortam ayarları ---
@@ -44,7 +45,7 @@ with open(dataset_path, "r", encoding="utf-8") as f:
 def convert(example):
     full_text = example["text"]
     tokens = tokenizer(full_text, padding="max_length", truncation=True, max_length=64)  # ⬅ max_length azaltıldı
-    tokens["labels"] = tokens["input_ids"].copy()
+    tokens["labels"] = [token if mask else -100 for token, mask in zip(tokens["input_ids"], tokens["attention_mask"])]
     return tokens
 
 dataset = Dataset.from_list(lines)
