@@ -81,10 +81,10 @@ if st.button("Üret"):
                 top_p=top_p
             )
 
-        result = tokenizer.decode(output[0], skip_special_tokens=True)
+        result = tokenizer.decode(output[0, input_ids.shape[1]:], skip_special_tokens=True)
         st.code(result, language="text")
 
-        response = result.replace(input_text, "").split("</s>")[0].strip()
+        response = result.strip()
         st.success(f"💬 {response}")
 
 
